@@ -2,7 +2,7 @@ import { expect, test } from '@_src/fixtures/merge.fixtures';
 
 test.describe(
   'Verify comments API endpoint',
-  { tag: ['@GAD-R08-02', '@api'] },
+  { tag: ['@GAD-R08-02', '@smoke'] },
   () => {
     test.describe('Verify comments API endpoint', () => {
       test('GET comments returns status code 200', async ({ request }) => {

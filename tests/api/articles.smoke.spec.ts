@@ -2,7 +2,7 @@ import { expect, test } from '@_src/fixtures/merge.fixtures';
 
 test.describe(
   'Verify articles API endpoint',
-  { tag: ['@GAD-R08-01', '@api'] },
+  { tag: ['@GAD-R08-01', '@smoke'] },
   () => {
     test.describe('Verify articles API endpoint', () => {
       test('GET articles returns status code 200', async ({ request }) => {
