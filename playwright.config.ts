@@ -30,7 +30,6 @@ export default defineConfig({
     {
       name: 'api',
       testDir: 'tests/api',
-
     },
     {
       name: 'chromium-non-logged',
