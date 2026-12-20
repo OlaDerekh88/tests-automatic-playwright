@@ -1,55 +1,142 @@
 import { expect, test } from '@_src/fixtures/merge.fixtures';
 import {
+  ArticlePayload,
+  Headers,
   apiLinks,
   getAuthorizationHeader,
   prepareArticlePayload,
 } from '@_src/utils/api.util';
+import { APIResponse } from '@playwright/test';
 
 test.describe(
   'Verify articles CRUD operations',
   { tag: ['@GAD-R09-01', '@crud'] },
   () => {
-    test('should not create an article without a logged-in user', async ({
-      request,
-    }) => {
-      // Arrange
-      const expectedStatusCode = 401;
-      const articleData = prepareArticlePayload();
-      //Act
-      const response = await request.post(apiLinks.articlesUrl, {
-        data: articleData,
+    test(
+      'should not create an article without a logged-in user',
+      { tag: ['@GAD-R09-01', '@crud'] },
+      async ({ request }) => {
+        // Arrange
+        const expectedStatusCode = 401;
+        const articleData = prepareArticlePayload();
+        //Act
+        const response = await request.post(apiLinks.articlesUrl, {
+          data: articleData,
+        });
+
+        // Assert
+        expect(response.status()).toBe(expectedStatusCode);
+      },
+    );
+
+    test.describe('CRUD operations', { tag: ['@GAD-R09-04', '@crud'] }, () => {
+      let responseArticle: APIResponse;
+      let headers: Headers;
+      let articleData: ArticlePayload;
+
+      test.beforeAll('should login', async ({ request }) => {
+        headers = await getAuthorizationHeader(request);
       });
 
-      // Assert
-      expect(response.status()).toBe(expectedStatusCode);
-    });
+      test.beforeEach('create an article', async ({ request }) => {
+        articleData = prepareArticlePayload();
 
-    test('should create an article with logged-in user', async ({
-      request,
-    }) => {
-      // Arrange
-      const expectedStatusCode = 201;
-      //Login
-      const headers = await getAuthorizationHeader(request);
-
-      //Act
-      const articleData = prepareArticlePayload();
-
-      const responseArticle = await request.post(apiLinks.articlesUrl, {
-        headers,
-        data: articleData,
+        responseArticle = await request.post(apiLinks.articlesUrl, {
+          headers,
+          data: articleData,
+        });
       });
 
-      // Assert
-      const actualResponseStatus = responseArticle.status();
-      expect(
-        actualResponseStatus,
-        `expected status code ${expectedStatusCode}, and received ${actualResponseStatus}`,
-      ).toBe(expectedStatusCode);
+      test(
+        'should create an article with logged-in user',
+        { tag: ['@GAD-R09-01', '@crud'] },
+        async () => {
+          // Arrange
+          const expectedStatusCode = 201;
 
-      const article = await responseArticle.json();
-      expect.soft(article.title).toEqual(articleData.title);
-      expect.soft(article.body).toEqual(articleData.body);
+          // Assert
+          const actualResponseStatus = responseArticle.status();
+          expect(
+            actualResponseStatus,
+            `expected status code ${expectedStatusCode}, and received ${actualResponseStatus}`,
+          ).toBe(expectedStatusCode);
+
+          const articleJson = await responseArticle.json();
+          expect.soft(articleJson.title).toEqual(articleData.title);
+          expect.soft(articleJson.body).toEqual(articleData.body);
+        },
+      );
+
+      test(
+        'should delete an article with logged-in user',
+        { tag: ['@GAD-R09-03', '@crud'] },
+        async ({ request }) => {
+          await new Promise((resolve) => setTimeout(resolve, 5000));
+          // Arrange
+          const expectedStatusCode = 200;
+          const articleJson = await responseArticle.json();
+          const articleId = articleJson.id;
+
+          //Act
+          const responseArticleDelete = await request.delete(
+            `${apiLinks.articlesUrl}/${articleId}`,
+            {
+              headers,
+            },
+          );
+
+          // Assert
+          const actualResponseStatus = responseArticleDelete.status();
+          expect(
+            actualResponseStatus,
+            `expected status code ${expectedStatusCode}, and received ${actualResponseStatus}`,
+          ).toBe(expectedStatusCode);
+
+          // Assert check deleted article
+          const responseArticleGet = await request.get(
+            `${apiLinks.articlesUrl}/${articleId}`,
+          );
+          const expectedDeletedArticleStatusCode = 404;
+          expect(
+            responseArticleGet.status(),
+            `expected status code ${expectedDeletedArticleStatusCode}, and received ${responseArticleGet.status()}`,
+          ).toBe(expectedDeletedArticleStatusCode);
+        },
+      );
+
+      test(
+        'should not delete an article with non logged-in user',
+        { tag: ['@GAD-R09-03', '@crud'] },
+        async ({ request }) => {
+          await new Promise((resolve) => setTimeout(resolve, 5000));
+          // Arrange
+          const expectedStatusCode = 401;
+          const articleJson = await responseArticle.json();
+          const articleId = articleJson.id;
+
+          //Act
+          const responseArticleDelete = await request.delete(
+            `${apiLinks.articlesUrl}/${articleId}`,
+          );
+
+          // Assert
+          const actualResponseStatus = responseArticleDelete.status();
+          expect(
+            actualResponseStatus,
+            `expected status code ${expectedStatusCode}, and received ${actualResponseStatus}`,
+          ).toBe(expectedStatusCode);
+
+          // Assert check not deleted article
+          const responseArticleGet = await request.get(
+            `${apiLinks.articlesUrl}/${articleId}`,
+          );
+          const expectedNotDeletedArticleStatusCode = 200;
+          expect(
+            responseArticleGet.status(),
+            `expected status code ${expectedNotDeletedArticleStatusCode}, and received ${responseArticleGet.status()}`,
+          ).toBe(expectedNotDeletedArticleStatusCode);
+        },
+      );
     });
   },
 );
