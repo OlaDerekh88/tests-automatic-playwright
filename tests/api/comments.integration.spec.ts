@@ -30,6 +30,19 @@ test.describe(
 
       const article = await responseArticle.json();
       articleId = article.id;
+      const expectedStatusCode = 200;
+
+      // assert article exist
+
+      await expect(async () => {
+        const responseArticleCreated = await request.get(
+          `${apiLinks.articlesUrl}/${articleId}`,
+        );
+        expect(
+          responseArticleCreated.status(),
+          `Expected status: ${expectedStatusCode} and observed: ${responseArticleCreated.status()}`,
+        ).toBe(expectedStatusCode);
+      }).toPass({ timeout: 2_000 });
     });
 
     test(
@@ -60,7 +73,20 @@ test.describe(
           headers,
           data: commentData,
         });
-        await new Promise((resolve) => setTimeout(resolve, 5000));
+
+        // assert comment exist
+        const commentJson = await responseComment.json();
+
+        const expectedStatusCode = 200;
+        await expect(async () => {
+          const responseCommentCreated = await request.get(
+            `${apiLinks.commentsUrl}/${commentJson.id}`,
+          );
+          expect(
+            responseCommentCreated.status(),
+            `Expected status: ${expectedStatusCode} and observed: ${responseCommentCreated.status()}`,
+          ).toBe(expectedStatusCode);
+        }).toPass({ timeout: 2_000 });
       });
 
       test(
