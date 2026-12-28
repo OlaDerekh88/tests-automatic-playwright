@@ -1,11 +1,12 @@
-import { expect, test } from '@_src/ui/fixtures/merge.fixtures';
+import { prepareArticlePayload } from '@_src/api/factories/article-payload.api.factory';
 import {
   ArticlePayload,
   Headers,
   apiLinks,
   getAuthorizationHeader,
-  prepareArticlePayload,
+  
 } from '@_src/api/utils/api.util';
+import { expect, test } from '@_src/ui/fixtures/merge.fixtures';
 import { APIResponse } from '@playwright/test';
 
 test.describe(
