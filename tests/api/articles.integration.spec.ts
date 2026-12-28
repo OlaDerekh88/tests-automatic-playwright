@@ -5,7 +5,7 @@ import {
   apiLinks,
   getAuthorizationHeader,
   prepareArticlePayload,
-} from '@_src/utils/api.util';
+} from '@_src/api/utils/api.util';
 import { APIResponse } from '@playwright/test';
 
 test.describe(
