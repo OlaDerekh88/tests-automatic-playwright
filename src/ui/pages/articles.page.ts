@@ -1,6 +1,6 @@
-import { MainMenuComponent } from '@_src/components/main-menu.component';
-import { ArticlePage } from '@_src/pages/article.page';
-import { BasePage } from '@_src/pages/base.page';
+import { MainMenuComponent } from '@_src/ui/components/main-menu.component';
+import { ArticlePage } from '@_src/ui/pages/article.page';
+import { BasePage } from '@_src/ui/pages/base.page';
 import { AddArticleView } from '@_src/views/add-article.view';
 import { Page } from '@playwright/test';
 

@@ -1,5 +1,5 @@
-import { prepareRandomComment } from '@_src/factories/comment.factory';
-import { expect, test } from '@_src/fixtures/merge.fixtures';
+import { prepareRandomComment } from '@_src/ui/factories/comment.factory';
+import { expect, test } from '@_src/ui/fixtures/merge.fixtures';
 import { waitForResponse } from '@_src/utils/wait.util';
 
 test.describe('Verify comment', () => {

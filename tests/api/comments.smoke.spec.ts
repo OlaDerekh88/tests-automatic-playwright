@@ -1,4 +1,4 @@
-import { expect, test } from '@_src/fixtures/merge.fixtures';
+import { expect, test } from '@_src/ui/fixtures/merge.fixtures';
 import { apiLinks } from '@_src/utils/api.util';
 
 test.describe(

@@ -1,5 +1,5 @@
-import { prepareRandomArticle } from '@_src/factories/article.factory';
-import { expect, test } from '@_src/fixtures/merge.fixtures';
+import { prepareRandomArticle } from '@_src/ui/factories/article.factory';
+import { expect, test } from '@_src/ui/fixtures/merge.fixtures';
 import { waitForResponse } from '@_src/utils/wait.util';
 
 test.describe('Verify articles', () => {

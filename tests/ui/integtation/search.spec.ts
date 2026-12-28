@@ -1,4 +1,4 @@
-import { expect, test } from '@_src/fixtures/merge.fixtures';
+import { expect, test } from '@_src/ui/fixtures/merge.fixtures';
 import { waitForResponse } from '@_src/utils/wait.util';
 
 test.describe('Verify search component for articles', () => {
