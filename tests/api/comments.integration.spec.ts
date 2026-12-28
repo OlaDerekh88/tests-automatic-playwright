@@ -1,11 +1,7 @@
 import { prepareArticlePayload } from '@_src/api/factories/article-payload.api.factory';
+import { getAuthorizationHeader } from '@_src/api/factories/authorization-header.api.factory';
 import { prepareCommentPayload } from '@_src/api/factories/comments-payload.api.factory';
-import {
-  CommentPayload,
-  Headers,
-  apiLinks,
-  getAuthorizationHeader,
-} from '@_src/api/utils/api.util';
+import { CommentPayload, Headers, apiUrls } from '@_src/api/utils/api.util';
 import { expect, test } from '@_src/ui/fixtures/merge.fixtures';
 import { APIResponse } from '@playwright/test';
 
@@ -23,7 +19,7 @@ test.describe(
       //Create article
       const articleData = prepareArticlePayload();
 
-      const responseArticle = await request.post(apiLinks.articlesUrl, {
+      const responseArticle = await request.post(apiUrls.articlesUrl, {
         headers,
         data: articleData,
       });
@@ -36,7 +32,7 @@ test.describe(
 
       await expect(async () => {
         const responseArticleCreated = await request.get(
-          `${apiLinks.articlesUrl}/${articleId}`,
+          `${apiUrls.articlesUrl}/${articleId}`,
         );
         expect(
           responseArticleCreated.status(),
@@ -54,7 +50,7 @@ test.describe(
         const commentData = prepareCommentPayload(articleId);
 
         //Act
-        const response = await request.post(apiLinks.commentsUrl, {
+        const response = await request.post(apiUrls.commentsUrl, {
           data: commentData,
         });
 
@@ -69,7 +65,7 @@ test.describe(
 
       test.beforeEach('create an comment', async ({ request }) => {
         commentData = prepareCommentPayload(articleId);
-        responseComment = await request.post(apiLinks.commentsUrl, {
+        responseComment = await request.post(apiUrls.commentsUrl, {
           headers,
           data: commentData,
         });
@@ -80,7 +76,7 @@ test.describe(
         const expectedStatusCode = 200;
         await expect(async () => {
           const responseCommentCreated = await request.get(
-            `${apiLinks.commentsUrl}/${commentJson.id}`,
+            `${apiUrls.commentsUrl}/${commentJson.id}`,
           );
           expect(
             responseCommentCreated.status(),
@@ -117,7 +113,7 @@ test.describe(
 
           //Act
           const responseCommentDeleted = await request.delete(
-            `${apiLinks.commentsUrl}/${comment.id}`,
+            `${apiUrls.commentsUrl}/${comment.id}`,
             {
               headers,
             },
@@ -134,7 +130,7 @@ test.describe(
           const expectedStatusDeletedComment = 404;
 
           const responseCommentDeletedGet = await request.get(
-            `${apiLinks.commentsUrl}/${comment.id}`,
+            `${apiUrls.commentsUrl}/${comment.id}`,
             {
               headers,
             },
@@ -156,7 +152,7 @@ test.describe(
           const comment = await responseComment.json();
           // Act
           const responseCommentNotDeleted = await request.delete(
-            `${apiLinks.commentsUrl}/${comment.id}`,
+            `${apiUrls.commentsUrl}/${comment.id}`,
           );
           // Assert
           const actualResponseStatus = responseCommentNotDeleted.status();
@@ -168,7 +164,7 @@ test.describe(
           // Assert non deleted comment
           const expectedStatusNotDeletedComment = 200;
           const responseCommentNotDeletedGet = await request.get(
-            `${apiLinks.commentsUrl}/${comment.id}`,
+            `${apiUrls.commentsUrl}/${comment.id}`,
           );
           expect(
             responseCommentNotDeletedGet.status(),

@@ -1,10 +1,6 @@
 import { prepareArticlePayload } from '@_src/api/factories/article-payload.api.factory';
-import {
-  ArticlePayload,
-  Headers,
-  apiLinks,
-  getAuthorizationHeader,
-} from '@_src/api/utils/api.util';
+import { getAuthorizationHeader } from '@_src/api/factories/authorization-header.api.factory';
+import { ArticlePayload, Headers, apiUrls } from '@_src/api/utils/api.util';
 import { expect, test } from '@_src/ui/fixtures/merge.fixtures';
 import { APIResponse } from '@playwright/test';
 
@@ -20,7 +16,7 @@ test.describe(
         const expectedStatusCode = 401;
         const articleData = prepareArticlePayload();
         //Act
-        const response = await request.post(apiLinks.articlesUrl, {
+        const response = await request.post(apiUrls.articlesUrl, {
           data: articleData,
         });
 
@@ -41,7 +37,7 @@ test.describe(
       test.beforeEach('create an article', async ({ request }) => {
         articleData = prepareArticlePayload();
 
-        responseArticle = await request.post(apiLinks.articlesUrl, {
+        responseArticle = await request.post(apiUrls.articlesUrl, {
           headers,
           data: articleData,
         });
@@ -51,7 +47,7 @@ test.describe(
         const expectedStatusCode = 200;
         await expect(async () => {
           const responseArticleCreated = await request.get(
-            `${apiLinks.articlesUrl}/${articleJson.id}`,
+            `${apiUrls.articlesUrl}/${articleJson.id}`,
           );
           expect(
             responseArticleCreated.status(),
@@ -91,7 +87,7 @@ test.describe(
 
           //Act
           const responseArticleDelete = await request.delete(
-            `${apiLinks.articlesUrl}/${articleId}`,
+            `${apiUrls.articlesUrl}/${articleId}`,
             {
               headers,
             },
@@ -106,7 +102,7 @@ test.describe(
 
           // Assert check deleted article
           const responseArticleGet = await request.get(
-            `${apiLinks.articlesUrl}/${articleId}`,
+            `${apiUrls.articlesUrl}/${articleId}`,
           );
           const expectedDeletedArticleStatusCode = 404;
           expect(
@@ -128,7 +124,7 @@ test.describe(
 
           //Act
           const responseArticleDelete = await request.delete(
-            `${apiLinks.articlesUrl}/${articleId}`,
+            `${apiUrls.articlesUrl}/${articleId}`,
           );
 
           // Assert
@@ -140,7 +136,7 @@ test.describe(
 
           // Assert check not deleted article
           const responseArticleGet = await request.get(
-            `${apiLinks.articlesUrl}/${articleId}`,
+            `${apiUrls.articlesUrl}/${articleId}`,
           );
           const expectedNotDeletedArticleStatusCode = 200;
           expect(
