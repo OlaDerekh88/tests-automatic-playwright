@@ -1,7 +1,9 @@
-import { prepareArticlePayload } from '@_src/api/factories/article-payload.api.factory';
+import { createArticleWithApi } from '@_src/api/factories/article-create.api.factory';
 import { getAuthorizationHeader } from '@_src/api/factories/authorization-header.api.factory';
 import { prepareCommentPayload } from '@_src/api/factories/comments-payload.api.factory';
-import { CommentPayload, Headers, apiUrls } from '@_src/api/utils/api.util';
+import { CommentPayload } from '@_src/api/models/comment.api.model';
+import { Headers } from '@_src/api/models/headers.api.model';
+import { apiUrls } from '@_src/api/utils/api.util';
 import { expect, test } from '@_src/ui/fixtures/merge.fixtures';
 import { APIResponse } from '@playwright/test';
 
@@ -15,30 +17,11 @@ test.describe(
     test.beforeAll('create an article', async ({ request }) => {
       //Login
       headers = await getAuthorizationHeader(request);
-
       //Create article
-      const articleData = prepareArticlePayload();
-
-      const responseArticle = await request.post(apiUrls.articlesUrl, {
-        headers,
-        data: articleData,
-      });
+      const responseArticle = await createArticleWithApi(request, headers);
 
       const article = await responseArticle.json();
       articleId = article.id;
-      const expectedStatusCode = 200;
-
-      // assert article exist
-
-      await expect(async () => {
-        const responseArticleCreated = await request.get(
-          `${apiUrls.articlesUrl}/${articleId}`,
-        );
-        expect(
-          responseArticleCreated.status(),
-          `Expected status: ${expectedStatusCode} and observed: ${responseArticleCreated.status()}`,
-        ).toBe(expectedStatusCode);
-      }).toPass({ timeout: 2_000 });
     });
 
     test(
