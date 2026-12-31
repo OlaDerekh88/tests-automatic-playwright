@@ -10,7 +10,7 @@ import { APIResponse } from '@playwright/test';
 
 test.describe(
   'Verify articles DELETE operations',
-  { tag: ['@crud', '@articles', '@api', '@delete'] },
+  { tag: ['@crud', '@article', '@delete', '@api'] },
   () => {
     let responseArticle: APIResponse;
     let headers: Headers;

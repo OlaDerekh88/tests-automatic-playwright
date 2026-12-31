@@ -9,7 +9,7 @@ import { APIResponse } from '@playwright/test';
 
 test.describe(
   'Verify comments DELETE operations',
-  { tag: ['@crud', '@delete', '@api'] },
+  { tag: ['@crud', '@comment', '@delete', '@api'] },
   () => {
     let articleId: number;
     let headers: Headers;
